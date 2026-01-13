@@ -1,0 +1,39 @@
+@model List<CQRSDemo.Models.Product>
+
+@{
+    ViewData["Title"] = "প্রোডাক্ট লিস্ট";
+}
+
+<h1>প্রোডাক্ট লিস্ট</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">নতুন প্রোডাক্ট যোগ করুন</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>নাম</th>
+            <th>বিবরণ</th>
+            <th>মূল্য (৳)</th>
+            <th>স্টক</th>
+            <th>অ্যাকশন</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.Price.ToString("N2")</td>
+                <td>@item.Stock</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">বিস্তারিত</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">এডিট</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">ডিলিট</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

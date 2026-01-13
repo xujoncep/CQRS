@@ -1,0 +1,28 @@
+@model CQRSDemo.Models.Product
+
+@{
+    ViewData["Title"] = "প্রোডাক্ট বিস্তারিত";
+}
+
+<h1>প্রোডাক্ট বিস্তারিত</h1>
+
+<div class="card" style="max-width: 500px;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="card-text">@Model.Description</p>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>মূল্য:</strong> ৳@Model.Price.ToString("N2")</li>
+            <li class="list-group-item"><strong>স্টক:</strong> @Model.Stock</li>
+            <li class="list-group-item"><strong>তৈরির তারিখ:</strong> @Model.CreatedAt.ToString("dd/MM/yyyy")</li>
+            @if (Model.UpdatedAt.HasValue)
+            {
+                <li class="list-group-item"><strong>আপডেটের তারিখ:</strong> @Model.UpdatedAt.Value.ToString("dd/MM/yyyy")</li>
+            }
+        </ul>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">এডিট</a>
+    <a asp-action="Index" class="btn btn-secondary">ফিরে যান</a>
+</div>
